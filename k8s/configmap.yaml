@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: code-with-quarkus-config
+  labels:
+    app: code-with-quarkus
+data:
+  application.properties: |
+    # Quarkus configuration
+    quarkus.http.port=8080
+    quarkus.http.host=0.0.0.0
+    
+    # Logging configuration
+    quarkus.log.level=INFO
+    quarkus.log.console.enable=true
+    quarkus.log.console.format=%d{HH:mm:ss} %-5p [%c{2.}] (%t) %s%e%n
+    
+    # Health check configuration
+    quarkus.smallrye-health.root-path=/q/health
